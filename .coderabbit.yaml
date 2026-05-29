@@ -1,0 +1,54 @@
+# CodeRabbit AI Code Review Configuration
+# Language: Configured for Django REST (Python) + Flutter (Dart)
+# Docs: https://docs.coderabbit.ai/
+
+language:
+  - python
+  - dart
+
+reviews:
+  profile: "professional"
+  request_changes_workflow: true
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  auto_review:
+    enabled: true
+    drafts: true
+    labels:
+      - ai-reviewed
+  path_instructions:
+    - path: "stitch_backend/**/*.py"
+      instructions: |
+        Review Django REST Framework code for:
+        - Model integrity (UUID PKs, DecimalField for DZD currency)
+        - Permission isolation between roles (superuser, admin, habitant)
+        - N+1 query prevention (select_related, prefetch_related)
+        - Signal safety (bulk_create, m2m_changed for FeeRequest)
+        - Property-scoped data isolation (multi-tenancy)
+    - path: "stitch_mobile/lib/**/*.dart"
+      instructions: |
+        Review Flutter/Dart code for:
+        - Proper Provider/Consumer state management
+        - API error handling and timeout management
+        - JWT token handling security
+        - Touch targets >= 44pt, SafeArea compliance
+        - Glassmorphism + Minimalist design consistency
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  learnings:
+    scope: global
+  issues:
+    scope: global
+
+early_access_features:
+  - reviews
+  - code_suggestions
+  - chat
+
+metrics:
+  enabled: true

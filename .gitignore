@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+*.whl
+
+# Virtual environment
+venv/
+env/
+.env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+media/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+.env
+*.local
+google-chrome-stable_current_amd64.deb
+*.deb
+venv/
+db.sqlite3
+.env
+__pycache__/
+*.pyc
+.dart_tool/
+build/
+.packages
+pubspec.lock

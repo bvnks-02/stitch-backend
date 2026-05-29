@@ -1,0 +1,10 @@
+#!/bin/sh
+echo "Waiting for postgres..."
+# Simple wait
+sleep 5
+echo "Running migrations..."
+python manage.py migrate --noinput
+echo "Collecting static files..."
+python manage.py collectstatic --noinput
+echo "Starting Gunicorn server..."
+exec gunicorn stitch_backend.wsgi:application --bind 0.0.0.0:8000 --workers 3
